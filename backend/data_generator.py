@@ -4,7 +4,7 @@ from database import db_session, init_db
 
 BRANCH_CATALOG = [
     {
-        "code": "BR-101",
+        "code": "CR-101",
         "name": "Midtown Flagship Center",
         "region": "Northeast",
         "city": "New York",
@@ -22,7 +22,7 @@ BRANCH_CATALOG = [
         "base_traffic": 42,
     },
     {
-        "code": "BR-102",
+        "code": "CR-102",
         "name": "Downtown Financial Hub",
         "region": "Northeast",
         "city": "Boston",
@@ -40,8 +40,8 @@ BRANCH_CATALOG = [
         "base_traffic": 38,
     },
     {
-        "code": "BR-103",
-        "name": "Tech Corridor Branch",
+        "code": "CR-103",
+        "name": "Tech Corridor Counter",
         "region": "West",
         "city": "San Jose",
         "tier": "Urban",
@@ -58,7 +58,7 @@ BRANCH_CATALOG = [
         "base_traffic": 28,
     },
     {
-        "code": "BR-104",
+        "code": "CR-104",
         "name": "Harborview Wealth Center",
         "region": "West",
         "city": "Seattle",
@@ -76,8 +76,8 @@ BRANCH_CATALOG = [
         "base_traffic": 19,
     },
     {
-        "code": "BR-105",
-        "name": "Oakridge Suburban Branch",
+        "code": "CR-105",
+        "name": "Oakridge Suburban Counter",
         "region": "South",
         "city": "Austin",
         "tier": "Suburban",

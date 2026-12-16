@@ -65,8 +65,8 @@ def run_tests():
         br_create = client.post(
             "/api/branches",
             json={
-                "code": "BR-999",
-                "name": "Innovation Lab Branch",
+                "code": "CR-999",
+                "name": "Innovation Lab Counter",
                 "region": "West",
                 "city": "San Francisco",
                 "tier": "Urban",

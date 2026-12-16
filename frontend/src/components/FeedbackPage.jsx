@@ -260,7 +260,7 @@ export default function FeedbackPage({ branches, onDataMutated, onToast, onError
         <div className="mt-3 flex flex-col gap-3 sm:flex-row">
           <input
             type="text"
-            placeholder="Describe branch experience (e.g., 'Fast teller service at counter 2' or 'Long lunch queue wait')"
+            placeholder="Describe counter experience (e.g., 'Fast teller service at counter 2' or 'Long lunch queue wait')"
             value={form.comment}
             onChange={(e) => setForm({ ...form, comment: e.target.value })}
             className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-navy-900"
@@ -286,7 +286,7 @@ export default function FeedbackPage({ branches, onDataMutated, onToast, onError
               onChange={(e) => setBranchFilter(e.target.value)}
               className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-navy-900"
             >
-              <option value="">All Branches</option>
+              <option value="">All Counters</option>
               {branches.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.code} — {b.name}

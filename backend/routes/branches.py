@@ -41,7 +41,7 @@ def create_branch(payload: NewBranchRequest):
     with db_session() as conn:
         dup = conn.execute("SELECT id FROM branches WHERE code = ?", (code,)).fetchone()
         if dup:
-            raise HTTPException(status_code=400, detail=f"Branch code {code} already exists")
+            raise HTTPException(status_code=400, detail=f"Counter code {code} already exists")
 
         active_counters = min(payload.total_counters, max(1, payload.active_staff))
         est_wait = round(max(4.0, 12.0 - payload.active_staff * 0.55), 1)
