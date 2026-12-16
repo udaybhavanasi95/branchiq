@@ -1,0 +1,17 @@
+# Python / Backend
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.db
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS / Editor
+.DS_Store
+*.log
+
+# Large raw CSV datasets (optional: keep excluded if exceeding host upload limits)
+# datasets/bank_transactions.csv

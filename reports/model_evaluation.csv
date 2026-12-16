@@ -1,0 +1,8 @@
+model_name,task_type,algorithm,dataset,split_strategy,train_samples,test_samples,mae,rmse,r2,accuracy,precision,recall,f1_score,silhouette_score,notes
+Branch Traffic Predictor,Regression,RandomForestRegressor,traffic_history (branch hourly),Chronological 80/20,1080,270,2.997,3.745,0.94,,,,,,Evaluated on future unseen timestamps without leakage.
+Branch Wait-Time Predictor,Regression,RandomForestRegressor,traffic_history (branch hourly),Chronological 80/20,1080,270,0.619,0.831,0.951,,,,,,Evaluated on future unseen timestamps.
+Real Transaction Demand Forecaster,Regression,RandomForestRegressor,bank_transactions.csv (hourly),Chronological 80/20,998,250,205.89,368.21,0.591,,,,,,"Uses strictly causal past lags (t-1h, t-2h, t-24h) on unseen Sept-Oct 2016 test window."
+Queue Wait-Time Estimator (No Leakage),Regression,RandomForestRegressor,queue_data.csv,Chronological 80/20,436,110,4.118,5.033,-0.044,,,,,,Excluded post-service finish_time to prevent leakage; negative R² shows pre-arrival queue_length alone cannot predict turnaround.
+Customer Sentiment Classifier,Classification,TF-IDF + LogisticRegression,bank_reviews3.csv,Stratified 80/20,800,200,,,,0.83,0.8246,0.83,0.8261,,"Weighted multi-class Precision/Recall/F1 across Positive, Neutral, Negative."
+Workforce Attrition Classifier,Classification,RandomForestClassifier,HR_Analytics.csv,Stratified 80/20,1176,294,,,,0.8571,0.8406,0.8571,0.8177,,Binary attrition risk (No vs Yes) evaluated on unseen 20% employee records.
+Hourly Workload Clustering,Clustering,"KMeans (k=4, StandardScaler)",bank_transactions.csv (hourly),Chronological 80/20,1017,255,,,,,,,,0.5142,Scaler and centroids fit on 80% train; Silhouette computed on unseen 20% test buckets.
