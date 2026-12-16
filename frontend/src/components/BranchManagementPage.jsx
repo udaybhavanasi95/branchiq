@@ -103,7 +103,7 @@ export default function BranchManagementPage({
   const handleCreateBranch = async (e) => {
     e.preventDefault();
     if (!newBranch.code.trim() || !newBranch.name.trim() || !newBranch.city.trim()) {
-      onError('Please provide branch code, name, and city.');
+      onError('Please provide counter code, name, and city.');
       return;
     }
     setCreating(true);
@@ -113,7 +113,7 @@ export default function BranchManagementPage({
         total_counters: Number(newBranch.total_counters),
         active_staff: Number(newBranch.active_staff),
       });
-      onToast(`Created simulated branch ${res.branch.code} — ${res.branch.name}`);
+      onToast(`Created simulated counter ${res.branch.code} — ${res.branch.name}`);
       setNewBranch({
         code: '',
         name: '',
@@ -143,11 +143,11 @@ export default function BranchManagementPage({
             </div>
             <div>
               <h2 className="text-base font-bold text-navy-900">
-                Branch Network Directory &amp; Counter Controls
+                Counter Directory &amp; Controls
               </h2>
               <p className="text-xs text-slate-500">
-                Manage {branches.length} simulated banking branches, adjust active staff, or onboard a
-                new branch
+                Manage {branches.length} simulated service counters, adjust active staff, or onboard a
+                new counter
               </p>
             </div>
           </div>
@@ -158,7 +158,7 @@ export default function BranchManagementPage({
             className="inline-flex items-center gap-1.5 rounded-xl bg-ice-500 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-ice-400"
           >
             <Plus className="h-4 w-4" />
-            {showAddForm ? 'Close Form' : 'Add Simulated Branch'}
+            {showAddForm ? 'Close Form' : 'Add Simulated Counter'}
           </button>
         </div>
 
@@ -168,7 +168,7 @@ export default function BranchManagementPage({
             <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
             <input
               type="text"
-              placeholder="Search code, branch, or city..."
+              placeholder="Search code, counter, or city..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-navy-900 focus:border-ice-400 focus:outline-none"
@@ -221,19 +221,19 @@ export default function BranchManagementPage({
         >
           <div className="mb-3 flex items-center gap-2">
             <SlidersHorizontal className="h-4 w-4 text-ice-500" />
-            <h3 className="text-sm font-bold text-navy-900">Provision New Simulated Branch</h3>
+            <h3 className="text-sm font-bold text-navy-900">Provision New Simulated Counter</h3>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <input
               type="text"
-              placeholder="Branch Code (e.g., BR-111)"
+              placeholder="Counter Code (e.g., CR-111)"
               value={newBranch.code}
               onChange={(e) => setNewBranch({ ...newBranch, code: e.target.value })}
               className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-navy-900"
             />
             <input
               type="text"
-              placeholder="Branch Name"
+              placeholder="Counter Name"
               value={newBranch.name}
               onChange={(e) => setNewBranch({ ...newBranch, name: e.target.value })}
               className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-navy-900"
@@ -290,7 +290,7 @@ export default function BranchManagementPage({
               disabled={creating}
               className="rounded-xl bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800 disabled:opacity-50"
             >
-              {creating ? 'Creating...' : 'Create Branch'}
+              {creating ? 'Creating...' : 'Create Counter'}
             </button>
           </div>
         </form>
@@ -299,7 +299,7 @@ export default function BranchManagementPage({
       {/* Branch Cards Grid */}
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
-          No branches match the selected filters.
+          No counters match the selected filters.
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">

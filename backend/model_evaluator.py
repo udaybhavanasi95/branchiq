@@ -107,7 +107,7 @@ def evaluate_all_models(save_csv: bool = True) -> dict[str, Any]:
         split_idx = int(len(th) * 0.8)
         tr_th, te_th = th.iloc[:split_idx], th.iloc[split_idx:]
 
-        # 1a. Operational Branch Traffic Predictor
+        # 1a. Operational Counter Traffic Predictor
         feats_bt = [
             "branch_id",
             "hour",
@@ -127,10 +127,10 @@ def evaluate_all_models(save_csv: bool = True) -> dict[str, Any]:
 
         comparison_rows.append(
             {
-                "model_name": "Branch Traffic Predictor",
+                "model_name": "Counter Traffic Predictor",
                 "task_type": "Regression",
                 "algorithm": "RandomForestRegressor",
-                "dataset": "traffic_history (branch hourly)",
+                "dataset": "traffic_history (counter hourly)",
                 "split_strategy": "Chronological 80/20",
                 "train_samples": int(len(tr_th)),
                 "test_samples": int(len(te_th)),
@@ -148,7 +148,7 @@ def evaluate_all_models(save_csv: bool = True) -> dict[str, Any]:
         labels_bt = [f"{r['branch_code']} {r['timestamp'][:13]}h" for _, r in te_th.iterrows()]
         regression_details.append(
             {
-                "model_name": "Branch Traffic Predictor",
+                "model_name": "Counter Traffic Predictor",
                 "unit": "customers/hr",
                 "mae": mae_bt,
                 "rmse": rmse_bt,
@@ -159,7 +159,7 @@ def evaluate_all_models(save_csv: bool = True) -> dict[str, Any]:
             }
         )
 
-        # 1b. Operational Branch Wait-Time Predictor
+        # 1b. Operational Counter Wait-Time Predictor
         feats_bw = ["customer_arrivals", "staff_on_duty", "total_counters", "hour", "tier_code"]
         m_bw = RandomForestRegressor(n_estimators=100, max_depth=8, random_state=42, n_jobs=1)
         m_bw.fit(tr_th[feats_bw], tr_th["wait_minutes"])
@@ -171,10 +171,10 @@ def evaluate_all_models(save_csv: bool = True) -> dict[str, Any]:
 
         comparison_rows.append(
             {
-                "model_name": "Branch Wait-Time Predictor",
+                "model_name": "Counter Wait-Time Predictor",
                 "task_type": "Regression",
                 "algorithm": "RandomForestRegressor",
-                "dataset": "traffic_history (branch hourly)",
+                "dataset": "traffic_history (counter hourly)",
                 "split_strategy": "Chronological 80/20",
                 "train_samples": int(len(tr_th)),
                 "test_samples": int(len(te_th)),
@@ -191,7 +191,7 @@ def evaluate_all_models(save_csv: bool = True) -> dict[str, Any]:
         )
         regression_details.append(
             {
-                "model_name": "Branch Wait-Time Predictor",
+                "model_name": "Counter Wait-Time Predictor",
                 "unit": "minutes",
                 "mae": mae_bw,
                 "rmse": rmse_bw,

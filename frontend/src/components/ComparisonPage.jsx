@@ -58,10 +58,10 @@ export default function ComparisonPage({ branches, onError }) {
             </div>
             <div>
               <h2 className="text-base font-bold text-navy-900">
-                Multi-Branch Performance Benchmarking
+                Multi-Counter Performance Benchmarking
               </h2>
               <p className="text-xs text-slate-500">
-                Select specific branches to isolate or compare all 10 regional branches side by side
+                Select specific counters to isolate or compare all {branches.length} counters side by side
               </p>
             </div>
           </div>
@@ -154,7 +154,7 @@ export default function ComparisonPage({ branches, onError }) {
             Wait Time vs Customers per Staff
           </h3>
           <p className="mb-4 text-xs text-slate-500">
-            Identifies under-resourced branches carrying high customer-to-staff ratios
+            Identifies under-resourced counters carrying high customer-to-staff ratios
           </p>
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -187,7 +187,7 @@ export default function ComparisonPage({ branches, onError }) {
 
       {/* Benchmark Matrix Table */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 className="mb-3 text-base font-bold text-navy-900">Branch Scorecard Matrix</h3>
+        <h3 className="mb-3 text-base font-bold text-navy-900">Counter Scorecard Matrix</h3>
         {loading && visibleComparison.length === 0 ? (
           <p className="py-6 text-center text-sm text-slate-500">Loading comparison...</p>
         ) : (
@@ -195,7 +195,7 @@ export default function ComparisonPage({ branches, onError }) {
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-slate-500">
-                  <th className="px-3 py-3 font-semibold">Branch</th>
+                  <th className="px-3 py-3 font-semibold">Counter</th>
                   <th className="px-3 py-3 font-semibold">Region / Tier</th>
                   <th className="px-3 py-3 font-semibold">Today Traffic</th>
                   <th className="px-3 py-3 font-semibold">Live Queue</th>

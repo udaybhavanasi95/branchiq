@@ -15,12 +15,12 @@ import {
 const NAV_ITEMS = [
   { id: 'overview', label: 'Overview Dashboard', icon: LayoutDashboard },
   { id: 'datasets', label: 'Imported CSV & ML', icon: Database },
-  { id: 'branches', label: 'Branch Management', icon: Landmark },
+  { id: 'branches', label: 'Counter Management', icon: Landmark },
   { id: 'traffic', label: 'Traffic Prediction', icon: Activity },
   { id: 'queues', label: 'Queue Monitoring', icon: BarChart3 },
   { id: 'staffing', label: 'Staff Recommendations', icon: Users },
   { id: 'feedback', label: 'Customer Feedback', icon: MessageSquareHeart },
-  { id: 'comparison', label: 'Branch Comparison', icon: GitCompare },
+  { id: 'comparison', label: 'Counter Comparison', icon: GitCompare },
 ];
 
 export default function Sidebar({

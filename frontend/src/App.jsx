@@ -21,15 +21,15 @@ import TrafficPage from './components/TrafficPage';
 const PAGE_TITLES = {
   overview: {
     title: 'Overview Dashboard',
-    subtitle: 'Real-time branch load, traffic prediction, service categories, and imported CSV insights',
+    subtitle: 'Real-time counter load, traffic prediction, service categories, and imported CSV insights',
   },
   datasets: {
     title: 'Imported CSV Datasets & ML Analytics',
     subtitle: 'Cleaned, anonymized, and SQLite-backed analytics from all 7 uploaded CSV datasets',
   },
   branches: {
-    title: 'Branch Management',
-    subtitle: 'Configure counters, adjust staff on duty, and provision simulated branches',
+    title: 'Counter Management',
+    subtitle: 'Configure counters, adjust staff on duty, and provision simulated counters',
   },
   traffic: {
     title: 'Traffic Prediction',
@@ -41,14 +41,14 @@ const PAGE_TITLES = {
   },
   staffing: {
     title: 'Staff Recommendations',
-    subtitle: 'Rebalance tellers and specialists across branches to eliminate SLA bottlenecks',
+    subtitle: 'Rebalance tellers and specialists across counters to eliminate SLA bottlenecks',
   },
   feedback: {
     title: 'Customer Feedback',
-    subtitle: 'TF-IDF NLP sentiment scoring and topic breakdown across simulated branch visits',
+    subtitle: 'TF-IDF NLP sentiment scoring and topic breakdown across simulated counter visits',
   },
   comparison: {
-    title: 'Branch Comparison',
+    title: 'Counter Comparison',
     subtitle: 'Compare efficiency, wait times, utilization, and CSAT across the regional network',
   },
 };
@@ -100,7 +100,7 @@ export default function App() {
       await api.actOnAiRecommendation(recId, action);
       showToast(
         action === 'apply'
-          ? 'AI recommendation applied and branch metrics updated.'
+          ? 'AI recommendation applied and counter metrics updated.'
           : 'AI recommendation dismissed.'
       );
       await loadDashboard();
@@ -248,7 +248,7 @@ export default function App() {
                 Connecting to BranchIQ FastAPI &amp; ML Engine...
               </p>
               <p className="mt-1 text-xs text-slate-500">
-                Loading simulated branch telemetry and Scikit-learn predictions
+                Loading simulated counter telemetry and Scikit-learn predictions
               </p>
             </div>
           ) : (
@@ -314,7 +314,7 @@ export default function App() {
         {/* Footer */}
         <footer className="border-t border-slate-200 bg-white px-6 py-3 text-center text-xs text-slate-500">
           BranchIQ &mdash; Intelligent Branch Service Load &amp; Customer Experience Optimizer
-          &bull; All branch metrics, queues, and feedback shown are{' '}
+          &bull; All counter metrics, queues, and feedback shown are{' '}
           <strong className="text-navy-900">simulated synthetic data</strong>.
         </footer>
       </div>

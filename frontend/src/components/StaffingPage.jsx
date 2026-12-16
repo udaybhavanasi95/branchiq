@@ -199,7 +199,7 @@ export default function StaffingPage({ onDataMutated, onToast, onError }) {
                         </p>
                       </div>
                       <div>
-                        <span className="text-slate-400">Branch Wait</span>
+                        <span className="text-slate-400">Counter Wait</span>
                         <p className="font-bold text-navy-900">{rec.avg_wait_minutes} min</p>
                       </div>
                     </div>

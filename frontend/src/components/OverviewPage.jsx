@@ -62,7 +62,7 @@ export default function OverviewPage({
       {/* KPI Cards Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
-          title="Total Branches"
+          title="Total Counters"
           value={kpis.total_branches}
           subtitle="Active regional network"
           icon={Building2}
@@ -106,12 +106,12 @@ export default function OverviewPage({
           tone="blue"
         />
         <KpiCard
-          title="Overloaded Branches"
+          title="Overloaded Counters"
           value={kpis.overloaded_branches_count}
           subtitle={
             kpis.overloaded_branches_count > 0
               ? 'Wait ≥ 14m or Utilization ≥ 88%'
-              : 'All branches within SLA'
+              : 'All counters within SLA'
           }
           icon={AlertTriangle}
           tone={kpis.overloaded_branches_count > 0 ? 'rose' : 'emerald'}
@@ -129,7 +129,7 @@ export default function OverviewPage({
               Hackathon Control Center
             </p>
             <p className="mt-1.5 text-sm font-medium text-slate-100">
-              Adjust branch staffing or inspect live counter queues in one click.
+              Adjust counter staffing or inspect live counter queues in one click.
             </p>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -156,7 +156,7 @@ export default function OverviewPage({
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 text-rose-600" />
-            <h2 className="text-base font-bold text-navy-900">Overloaded Branch Alerts</h2>
+            <h2 className="text-base font-bold text-navy-900">Overloaded Counter Alerts</h2>
           </div>
           <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-bold text-rose-700">
             {overloaded_branches.length} Active Alert{overloaded_branches.length === 1 ? '' : 's'}
@@ -348,10 +348,10 @@ export default function OverviewPage({
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="text-base font-bold text-navy-900">
-                Branch Comparison (Wait Time &amp; Queue)
+                Counter Comparison (Wait Time &amp; Queue)
               </h2>
               <p className="text-xs text-slate-500">
-                Live wait duration (min) and active queue across top branches
+                Live wait duration (min) and active queue across top counters
               </p>
             </div>
             <button
@@ -481,7 +481,7 @@ export default function OverviewPage({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-              <p className="text-[11px] font-semibold uppercase text-slate-500">Branch Directory</p>
+              <p className="text-[11px] font-semibold uppercase text-slate-500">Counter Directory</p>
               <p className="mt-1 text-lg font-bold text-navy-900">
                 {datasetSummary.branch_analytics?.summary?.total_branches?.toLocaleString()} Branches
               </p>

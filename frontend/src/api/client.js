@@ -72,7 +72,7 @@ function handleStaticDemoFallback(path, options = {}) {
     const id = Math.max(0, ...state.dashboard.branches.map((b) => b.id)) + 1;
     const branch = {
       id,
-      code: String(body.code || `BR-${100 + id}`).toUpperCase(),
+      code: String(body.code || `CR-${100 + id}`).toUpperCase(),
       name: body.name,
       region: body.region,
       city: body.city,

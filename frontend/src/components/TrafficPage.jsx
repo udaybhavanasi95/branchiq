@@ -62,7 +62,7 @@ export default function TrafficPage({ branches, onError }) {
             onChange={(e) => setSelectedBranchId(e.target.value)}
             className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-navy-900 focus:border-ice-400 focus:outline-none"
           >
-            <option value="">All Branches (Network Total)</option>
+            <option value="">All Counters (Total)</option>
             {branches.map((b) => (
               <option key={b.id} value={b.id}>
                 {b.code} — {b.name}

@@ -219,7 +219,7 @@ export default function QueuePage({ branches, onDataMutated, onToast, onError })
               onChange={(e) => setBranchFilter(e.target.value)}
               className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-navy-900"
             >
-              <option value="">All Branches</option>
+              <option value="">All Counters</option>
               {branches.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.code} — {b.name}
@@ -268,7 +268,7 @@ export default function QueuePage({ branches, onDataMutated, onToast, onError })
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/80 text-slate-500">
                 <th className="px-3 py-3 font-semibold">Ticket</th>
-                <th className="px-3 py-3 font-semibold">Branch</th>
+                <th className="px-3 py-3 font-semibold">Counter</th>
                 <th className="px-3 py-3 font-semibold">Customer</th>
                 <th className="px-3 py-3 font-semibold">Service Type</th>
                 <th className="px-3 py-3 font-semibold">Priority</th>
